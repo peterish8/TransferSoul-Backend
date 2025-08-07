@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: songtransfer-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PUPPETEER_HEADLESS
+        value: true
+      - key: PUPPETEER_TIMEOUT
+        value: 30000
+      - key: RATE_LIMIT_WINDOW_MS
+        value: 900000
+      - key: RATE_LIMIT_MAX_REQUESTS
+        value: 100
+      - key: LOG_LEVEL
+        value: info
+    healthCheckPath: /health
